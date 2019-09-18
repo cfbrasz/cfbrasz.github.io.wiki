@@ -1,6 +1,6 @@
-Welcome to my wiki!
+Welcome to my wiki.
 
-Here I'll put some notes I've written for the [fluid lab](http://www.bu.edu/fluidlab/) wiki and myself related to using Linux or various software packages that I might find useful to reference. Hopefully parts of it can be useful for others that end up on this page as well.
+Here I'll put some notes I've written (with some contributions from other lab members) for the [fluid lab](http://www.bu.edu/fluidlab/) wiki and myself related to using Linux or various software packages that I might find useful to reference. Hopefully parts of it can be useful for others that end up on this page as well.
 
 ## Linux notes
 [Bash](https://github.com/cfbrasz/cfbrasz.github.io/wiki/Bash): terminal commands, simple Bash scripts
