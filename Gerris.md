@@ -1,0 +1,2 @@
+## Interface extraction
+For axisymmetric simulations of jet formation from bursting bubbles, I wrote a Python script to connect the interface segments that Gerris provides as .gnu output into continuous interface curves. See software_projects/Gerris_interface_extraction on the shared drive for a self-contained example.
