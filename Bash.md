@@ -104,7 +104,7 @@ fi
 ```
 
 ## For loops
-To loop through all files of a particular file type (say .jpg) in a directory, use [http://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm wildcard expansion/globbing]:
+To loop through all files of a particular file type (say .jpg) in a directory, use [wildcard expansion/globbing](http://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm):
 ```
 for img in *.jpg
 do
