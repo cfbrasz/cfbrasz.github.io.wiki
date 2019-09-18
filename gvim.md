@@ -6,7 +6,7 @@ Example: in converting from the fluid lab wiki to this one, I used
 ```
 :%s/<\/nowiki>/\r\`\`\`/gc
 ```
-to convert `</nowiki>` to ``` (adding a line break beforehand with `\r`). Note how special characters like / need to be escaped with \\.
+to convert `</nowiki>` to ``` (adding a line break beforehand with `\r`). Note how special characters like ` and / need to be escaped with \\.
 
 Other iterations:
 
