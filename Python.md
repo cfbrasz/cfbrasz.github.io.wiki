@@ -83,7 +83,8 @@ Here are some potentially useful pieces of code:
 
 ### Optional arguments for a script
 <code>sys.argv</code> is an array of arguments passed to the terminal when the script is called, with the first element being the name of the script itself.
- ```import sys
+```
+import sys
 value = 13 # a default value
 args = sys.argv
 if len(args) > 1:
@@ -94,7 +95,8 @@ If you save this as square.py and run it as <code>python square.py</code>, it wi
 
 ### Creating folders
 Python can often replace terminal commands, and the command <code>mkdir</code> for creating new directories is a good one to put in scripts when you want to organize output like images or data files. The syntax to do this (without causing an error if one already exists) is: 
- ```import os
+```
+import os
 def mkdir_if_needed(f):    
   if not os.path.exists(f):
     os.makedirs(f)
@@ -104,7 +106,8 @@ You can put this function and others you might use often in a file called <code>
 
 ### LaTeX in matplotlib
 You can use LaTeX formatting in your figure labels (axes, legend, etc.) by including $ for math mode:
- ```import numpy as np
+```
+import numpy as np
 import matplotlib.pyplot as plt
 # These are standard shorthands to import numpy and matplotlib by
 from matplotlib import rc
@@ -128,7 +131,8 @@ plt.savefig(plotTitle + '.png', format='png', dpi=300, bbox_inches='tight')
 
 ### Publication-quality figures
 The default fonts look decent enough, but to match the styles of most journals, a Sans-serif font for numbers and font like Helvetica work well. Sans-serif fonts will also be easier to read in presentations. You can get these by inserting
- ```params = {'text.latex.preamble': [r'\usepackage{helvet}', r'\usepackage{siunitx}', 
+```
+params = {'text.latex.preamble': [r'\usepackage{helvet}', r'\usepackage{siunitx}', 
   r'\usepackage{sfmath}', r'\sisetup{detect-family = true}',
   r'\usepackage{amsmath}']}
 plt.rcParams.update(params)
@@ -136,7 +140,8 @@ plt.rcParams.update(params)
 at the top of your script. <code>siunitx</code> also allows you to get the upright mu character for the micro prefix in the form <code>label=r'$x=\SI{50}{\micro\meter}'$</code>.
 
 You'll also want eps files rather than png files for your plots to be vector files. You might also want svg if you need to add anything in Inkscape. You can get alternative formats with
- ```saveEPS=1 # Pick which format to output with saveEPS
+```
+saveEPS=1 # Pick which format to output with saveEPS
 if saveEPS == 1:
   fmt='eps'
 elif saveEPS == 2:
@@ -145,15 +150,17 @@ plt.savefig(plotTitle + '.' + fmt, format=fmt, bbox_inches='tight')
 ```
 
 Finally, the default figure size makes fonts relatively small and hard to see. For both presentations and publications, a pretty good typical figure size to use is (4,3), and it is set with
- ```figsz=(4,3)
+```
+figsz=(4,3)
 fig = plt.figure(figsize=figsz)
 ```
 
-### Custom ticks
+### Custom ticks and labels
 
 Customize tick locations with `plt.xticks` or `ax.set_xticks`, and set the labels with `ax.set_xticklabels`. Use `minor=True` as needed.
 
-```# Plot days with dates as tick labels
+```
+# Plot days with dates as tick labels
 # t given in hours, use 4 minor ticks per day
 dayTicks=np.arange(0, tMax, 24)
 minorTicks=np.arange(0, tMax, 6)
@@ -162,3 +169,41 @@ plt.xticks(dayTicks)
 ax.set_xticklabels(dayTicksStrs)
 ax.set_xticks(minorTicks, minor=True)
 ```
+
+#### Tick formatters (Useful for log scales)
+
+When plotting on a log scale over a short range, it may be nicer to switch to a scalar formatter that displays normal numbers rather than just numbers as powers of 10.
+
+First try: `ax.xaxis.set_major_formatter(plt.ScalarFormatter())` is good, but only gets the major ticks and gives unnecessary decimals for large numbers (ie 10.0, 100.0).
+
+`ax.xaxis.set_major_formatter(plt.FormatStrFormatter('$%d$'))` works if you're always > 1.
+ 
+Minor tick labels can be added similarly with (for example) `ax.xaxis.set_minor_formatter(plt.ScalarFormatter())`, but they will likely get crowded around 8, 9, 10 of any decade.
+
+You can try manually setting the tick labels you want with
+```
+minorTickLabels = ['0.3', '0.4', '', '0.6', '', '0.8', '', '2']
+ax.xaxis.set_minor_formatter(plt.FixedFormatter(minorTickLabels))
+```
+but be aware that more ticks are included than just those visible in the final plot. Use `print(ax.get_xticks(minor=True))` to see what values are considered.
+
+The best option is to use `FuncFormatter`, where your function can specify which ticks to exclude:
+```
+def format_func(value, tick_number):
+  # Formatting tick values to be integers if > 1, hiding values called out
+  hideValues = [0.5, 0.7, 0.9, 9]
+  ignoreTick = np.isclose(value, hideValues).any()
+  if ignoreTick:
+    return ""
+  else:
+    if value < 1:
+      return "$%g$" % value
+    else:
+      return "$%d$" % value
+
+...
+
+ax.xaxis.set_minor_formatter(plt.FuncFormatter(format_func))
+```
+
+More helpful examples: https://jakevdp.github.io/PythonDataScienceHandbook/04.10-customizing-ticks.html
