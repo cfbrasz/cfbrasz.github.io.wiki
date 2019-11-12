@@ -148,3 +148,17 @@ Finally, the default figure size makes fonts relatively small and hard to see. F
  ```figsz=(4,3)
 fig = plt.figure(figsize=figsz)
 ```
+
+### Custom ticks
+
+Customize tick locations with `plt.xticks` or `ax.set_xticks`, and set the labels with `ax.set_xticklabels`. Use `minor=True` as needed.
+
+```# Plot days with dates as tick labels
+# t given in hours, use 4 minor ticks per day
+dayTicks=np.arange(0, tMax, 24)
+minorTicks=np.arange(0, tMax, 6)
+dayTicksStrs=['10-03', '10-04', '10-05']
+plt.xticks(dayTicks)
+ax.set_xticklabels(dayTicksStrs)
+ax.set_xticks(minorTicks, minor=True)
+```
