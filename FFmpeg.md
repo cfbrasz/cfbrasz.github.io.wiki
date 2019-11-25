@@ -1,7 +1,7 @@
 FFmpeg is a great tool that allows for manipulation of videos and video frames, extracting of frames from a video, or generation of a video from individual frames.
 
 ## Creating video from series of images
-It is easiest to create a video from a serioes if images if they are named sequentially (frame_0001.png, frame_0002.png, ...). We can accomplish this as follows:
+It is easiest to create a video from a series of images if they are named sequentially (frame_0001.png, frame_0002.png, ...). We can accomplish this as follows:
 
 `ffmpeg -framerate 30 -i frame_%04d.png OUTPUT_VIDEO.MP4`
 
@@ -22,6 +22,26 @@ ffmpeg -f image2 -r $frameRate -i "$title"%06d.jpg -pix_fmt yuv420p -vf "pad=cei
 ```
 
 I also have included `-f image2` as an initial argument, but it seems that `ffmpeg` [doesn't need it](https://en.wikibooks.org/wiki/FFMPEG_An_Intermediate_Guide/image_sequence).
+
+## Extracting frames from a video
+`ffmpeg -i video.mp4 -qscale:v 2 frames/%04d.jpg`
+
+The `-qscale:v 2` sets the quality of the output frames to be highest (jpgs should be in the range 2-31).
+
+Or for lossless output, you can use png (and don't need qscale), but these files are much larger (~10x).
+
+## Convert mov or avi to mp4
+
+`ffmpeg -i video.mov video.mp4`
+
+Automatically convert a group of movies:
+
+```
+for i in *.mov; do
+  ffmpeg -i $i ${i%mov}mp4
+  echo ${i%mov}mp4
+done
+```
 
 ## Cropping a video
 Use the crop filter:
