@@ -30,6 +30,8 @@ The `-qscale:v 2` sets the quality of the output frames to be highest (jpgs shou
 
 Or for lossless output, you can use png (and don't need qscale), but these files are much larger (~10x).
 
+Use higher-quality movies to extract images when available (MOV to jpg instead of MOV to mp4 to jpg). Not a huge difference but I notice it if I zoom in.
+
 ## Convert mov or avi to mp4
 
 `ffmpeg -i video.mov video.mp4`
