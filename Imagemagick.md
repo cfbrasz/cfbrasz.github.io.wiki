@@ -36,3 +36,17 @@ do
   # Quotes are needed around 'x' to separate from cropWidth variable
 done
 ```
+
+## Combining a series of images with Montage
+
+`montage` is a useful tool that tiles images in a rectangular array (`$nCol'x'$nRow` columns and rows). Give spacing in pixels in each direction after the `-geometry` tag.
+
+Simple example:
+```
+montage -mode concatenate -tile 3x1 11.jpg 11a.jpg 12.jpg -geometry +1+1 $fileName.jpg
+```
+
+or take advantage of the `{a..b}` trick:
+```
+montage -mode concatenate -tile 5x1 crop/{2..6}0kV.JPG -geometry +1+0 $fileName.jpg
+```
