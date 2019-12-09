@@ -45,6 +45,18 @@ for i in *.mov; do
 done
 ```
 
+## Trimming a video
+
+Pick starting and ending times after `-ss` and `-t` and this script should do the trick.
+
+```
+videoName=$1
+vidStripped=${videoName%.*}
+echo $vidStripped
+
+ffmpeg -i $videoName -ss 00:00:19 -t 00:00:26 -async 1 $vidStripped'_trimmed.mp4'
+```
+
 ## Cropping a video
 Use the crop filter:
 
