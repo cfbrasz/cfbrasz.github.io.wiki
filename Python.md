@@ -227,4 +227,10 @@ for i in range(n):
 ```
 Other colormaps I've used are `CMRmap` and `jet`.
 
+### Equal aspect ratio
 
+Using `plt.gca().axis('equal')` gave me trouble when trying to set x and y limits after it (they weren't enforced, leaving white space that depends on the figure size), so the option that worked for me was:
+```
+fig = plt.figure(figsize=figsz)
+ax = fig.add_subplot(111, aspect='equal')
+```
