@@ -207,3 +207,24 @@ ax.xaxis.set_minor_formatter(plt.FuncFormatter(format_func))
 ```
 
 More helpful examples: https://jakevdp.github.io/PythonDataScienceHandbook/04.10-customizing-ticks.html
+
+### Plot colors
+
+Sequential colors can be used to indicate an extra variable (time or distance, say) on a plot that would otherwise be lost by the default color cycle. One way to set them is
+```
+# Plotting n curves
+colorCycle = [plt.cm.viridis(i) for i in np.linspace(0, 1, n)]
+fig = plt.figure()
+ax = plt.gca()
+ax.set_prop_cycle('color', colorCycle)
+# Plot curves in order with for loop
+```
+Alternatively, you can get more control by setting each color in the for loop:
+```
+for i in range(n):
+  col = plt.cm.viridis(i/(n-1))
+  plt.plot(x, f[i,:], c=col)
+```
+Other colormaps I've used are `CMRmap` and `jet`.
+
+
