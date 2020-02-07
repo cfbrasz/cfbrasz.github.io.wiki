@@ -234,3 +234,22 @@ Using `plt.gca().axis('equal')` gave me trouble when trying to set x and y limit
 fig = plt.figure(figsize=figsz)
 ax = fig.add_subplot(111, aspect='equal')
 ```
+
+### Matplotlib warning message
+
+Running the Ubuntu terminal within Windows 10, whenever I save a figure I get an annoying warning message
+```
+/home/frederik/.local/lib/python3.6/site-packages/matplotlib/backends/backend_gtk3.py:197: Warning: Source ID 3 was not 
+found when attempting to remove it
+  GLib.source_remove(self._idle_draw_id)
+```
+
+I turned this off in a naive way by commenting out lines 196 and 197 in that backend_gtk3.py file:
+```
+ 193     def destroy(self):
+ 194         #Gtk.DrawingArea.destroy(self)
+ 195         self.close_event()
+ 196         #if self._idle_draw_id != 0:
+ 197         #    GLib.source_remove(self._idle_draw_id)
+```
+Perhaps a different backend is doing the plotting because it's Ubuntu in Windows? Hopefully this doesn't mess anything else up but I'll keep that for now. Note that I'm running Python 3.6 here.
