@@ -199,3 +199,10 @@ I also sometimes use sed to save the arguments I called for a script I used to i
   `sed -i '7s/.*/# bash setupSims.sh '$1' '$2' '$3' '$4' '$5' '$6' '$7'/' $outdir/setupSims.sh`
 
 That replaces the entire line 7 of `$outdir/setupSims.sh` with `# bash setupSims.sh '$1' '$2' '$3' '$4' '$5' '$6' '$7'/'`, where the command line arguments will be replaced by the arguments used when running the script. By copying the script to this outdir and storing the commands in line 7, I can reproduce exactly how the simulation was setup in case I change the script later.
+
+## Fixing csv's saved with excel
+Excel adds commas to the end of every row in when saving in csv format, which can give Python importing scripts trouble (np.loadtxt in particular). Fix these files with the command
+```
+sed -i 's/,.$//' test.csv
+```
+`$` indicates the end of the line, and the `.` is there for a final end of line character that is in the file after the comma. (Without it nothing is removed.)
