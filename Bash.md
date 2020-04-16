@@ -206,3 +206,9 @@ Excel adds commas to the end of every row in when saving in csv format, which ca
 sed -i 's/,.$//' test.csv
 ```
 `$` indicates the end of the line, and the `.` is there for a final end of line character that is in the file after the comma. (Without it nothing is removed.)
+
+## Unzipping tar.gz files
+```
+tar -xvzf community_images.tar.gz -C my_images
+```
+See [https://askubuntu.com/questions/25347/what-command-do-i-need-to-unzip-extract-a-tar-gz-file](https://askubuntu.com/questions/25347/what-command-do-i-need-to-unzip-extract-a-tar-gz-file)
