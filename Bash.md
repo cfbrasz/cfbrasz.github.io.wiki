@@ -78,6 +78,24 @@ echo $e
 # e = 10*(4)/2 = 20
 ```
 
+## Floating-point arithmetic
+Use `bc`:
+```
+echo "scale=3; 17/3" | bc
+```
+returns 5.666. `scale` gives the number of decimal points.
+
+Use variables and save output as variables with something like
+```
+dx=0.1
+n=101
+for ((i=0; i < n; i++)); do
+  xCur=$(echo "scale=1; $i*$dx" | bc)
+  xFmt=$(printf %04.1f $xCur)
+done
+```
+`xFmt` will be 00.0 up through 10.0 with padded zeros.
+
 ## Command-line arguments
 Say you have a script multiply.sh which contains
 ```
