@@ -196,15 +196,22 @@ def format_func(value, tick_number):
   if ignoreTick:
     return ""
   else:
-    if value < 1:
-      return "$%g$" % value
-    else:
-      return "$%d$" % value
+    return "$%g$" % value
 
 ...
 
 ax.xaxis.set_minor_formatter(plt.FuncFormatter(format_func))
+ax.xaxis.set_major_formatter(plt.FuncFormatter(format_func))
 ```
+You could also use a `lambda` function with a third argument specifying values to hide.
+
+Turn off ticks with
+```
+from matplotlib import ticker
+...
+ax.xaxis.set_major_formatter(ticker.NullFormatter())
+```
+
 
 More helpful examples: https://jakevdp.github.io/PythonDataScienceHandbook/04.10-customizing-ticks.html
 
