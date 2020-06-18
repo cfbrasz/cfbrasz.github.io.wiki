@@ -75,3 +75,7 @@ Where the options are as follows:
 *x and y specify the top left corner of the output rectangle
 
 The "-q:v 1" argument is there to preserve the video quality. The integer can be changed as described above.
+
+## Compressing a video
+
+```ffmpeg -i input.mp4 -crf 18 output.mp4```
