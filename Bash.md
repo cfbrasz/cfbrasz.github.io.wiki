@@ -239,6 +239,11 @@ awk prints the whole line by default, though you can restrict the output to fewe
 ```
 awk -F ',' '$3 != "---" {print $2 "," $3}' file_original.csv > file_cleaned.csv
 ```
+Note: this worked for the smaller raw data file I checked, but not one where I manually concatenated the files together in Excel, because there was an end-of-line character as part of `$3`. A better way to do this is to use the regular expressions in awk as follows:
+```
+awk -F ',' '$3 !~ /---/' file_original.csv > file_cleaned.csv
+```
+will only print lines that don't match `---`. The `!` negates the matching, and see [https://opensource.com/article/19/11/how-regular-expressions-awk](https://opensource.com/article/19/11/how-regular-expressions-awk) for more on regular expressions.
 
 Useful looking link: [https://catonmat.net/awk-one-liners-explained-part-two](https://catonmat.net/awk-one-liners-explained-part-two)
 
