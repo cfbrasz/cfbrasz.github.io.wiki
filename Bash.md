@@ -240,6 +240,7 @@ awk prints the whole line by default, though you can restrict the output to fewe
 awk -F ',' '$3 != "---" {print $2 "," $3}' file_original.csv > file_cleaned.csv
 ```
 
+Useful looking link: [https://catonmat.net/awk-one-liners-explained-part-two](https://catonmat.net/awk-one-liners-explained-part-two)
 
 ## Unzipping tar.gz files
 ```
