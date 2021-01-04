@@ -225,6 +225,22 @@ sed -i 's/,.$//' test.csv
 ```
 `$` indicates the end of the line, and the `.` is there for a final end of line character that is in the file after the comma. (Without it nothing is removed.)
 
+## Processing csv's with awk
+`awk` is a command-line utility made for manipulating text files.
+`awk '{print $1}' fileName.csv` will print the first field from each line (ie the left-most column), using the default field-separator, space.
+
+For csv files, we need to specify the field separator as a comma, which we can do with `awk -F ',' '{print $2}' fileName.csv`.
+
+If we want to clean up a file by removing all rows where the third entry is `---`, we can do so with the command
+```
+awk -F ',' '$3 != "---"' file_original.csv > file_cleaned.csv
+```
+awk prints the whole line by default, though you can restrict the output to fewer columns by using the printing syntax:
+```
+awk -F ',' '$3 != "---" {print $2 "," $3}' file_original.csv > file_cleaned.csv
+```
+
+
 ## Unzipping tar.gz files
 ```
 tar -xvzf community_images.tar.gz -C my_images
